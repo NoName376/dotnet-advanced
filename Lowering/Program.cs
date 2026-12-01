@@ -5,16 +5,17 @@ namespace Lowering;
 
 class Program
 {
-    static void Main(string[] args)
+
+    public record Node(string Name)
     {
-        var firstBigEven = Fibonacci().Where(x => x % 2 == 0).Take(10).ToList();
-        
-        Console.WriteLine(firstBigEven.Count);
+        public Node? Next { get; set; }
     }
     
-    static IEnumerable<long> Fibonacci()
+    static void Main(string[] args)
     {
-        long a = 0, b = 1;
-        while (true) { yield return a; (a, b) = (b, a + b); }
+        var c = new Node("John");
+        c.Next = c;
+        
+       Console.WriteLine(c);
     }
 }
