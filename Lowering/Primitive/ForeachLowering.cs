@@ -34,10 +34,10 @@ public class ForeachLowering
     public void Lowering2()
     {
         List<int> nums = [1, 2, 3, 4];
-        List<int>.Enumerator enumerator = nums.GetEnumerator(); // LIST.ENUMERATOR
+        List<int>.Enumerator enumerator = nums.GetEnumerator(); // LIST.ENUMERATOR to prevent boxing
         try
         {
-            while (enumerator.MoveNext()) // List check versions
+            while (enumerator.MoveNext()) // inside movenext list check versions
             {
                 int current = enumerator.Current;
                 Console.WriteLine(current);
